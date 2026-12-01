@@ -56,6 +56,10 @@ defmodule Temporal.Api.Namespace.V1.NamespaceInfo.Capabilities do
   field :standalone_activity_operator_commands, 17,
     type: :bool,
     json_name: "standaloneActivityOperatorCommands"
+
+  field :standalone_nexus_operation_batch_operations, 18,
+    type: :bool,
+    json_name: "standaloneNexusOperationBatchOperations"
 end
 
 defmodule Temporal.Api.Namespace.V1.NamespaceInfo.Limits do

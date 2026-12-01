@@ -41,6 +41,18 @@ defmodule Temporal.Api.Batch.V1.BatchOperationTerminateActivities do
   field :reason, 2, type: :string
 end
 
+defmodule Temporal.Api.Batch.V1.BatchOperationTerminateNexusOperations do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.batch.v1.BatchOperationTerminateNexusOperations",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :identity, 1, type: :string
+  field :reason, 2, type: :string
+end
+
 defmodule Temporal.Api.Batch.V1.BatchOperationSignal do
   @moduledoc false
 
@@ -78,6 +90,18 @@ defmodule Temporal.Api.Batch.V1.BatchOperationCancelActivities do
   field :reason, 2, type: :string
 end
 
+defmodule Temporal.Api.Batch.V1.BatchOperationCancelNexusOperations do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.batch.v1.BatchOperationCancelNexusOperations",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :identity, 1, type: :string
+  field :reason, 2, type: :string
+end
+
 defmodule Temporal.Api.Batch.V1.BatchOperationDeletion do
   @moduledoc false
 
@@ -94,6 +118,15 @@ defmodule Temporal.Api.Batch.V1.BatchOperationDeleteActivities do
 
   use Protobuf,
     full_name: "temporal.api.batch.v1.BatchOperationDeleteActivities",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+end
+
+defmodule Temporal.Api.Batch.V1.BatchOperationDeleteNexusOperations do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.batch.v1.BatchOperationDeleteNexusOperations",
     protoc_gen_elixir_version: "0.16.1",
     syntax: :proto3
 end

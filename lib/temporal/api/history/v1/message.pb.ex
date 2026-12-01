@@ -125,6 +125,10 @@ defmodule Temporal.Api.History.V1.WorkflowExecutionStartedEventAttributes do
   field :propagated_nexus_serialization_context, 44,
     type: Temporal.Api.Nexus.V1.PropagatedSerializationContext,
     json_name: "propagatedNexusSerializationContext"
+
+  field :inherited_session_info, 45,
+    type: Temporal.Api.Session.V1.SessionInfo,
+    json_name: "inheritedSessionInfo"
 end
 
 defmodule Temporal.Api.History.V1.DeclinedTargetVersionUpgrade do
@@ -296,6 +300,8 @@ defmodule Temporal.Api.History.V1.WorkflowTaskStartedEventAttributes do
     type: :int64,
     json_name: "buildIdRedirectCounter",
     deprecated: true
+
+  field :session_info, 10, type: Temporal.Api.Session.V1.SessionInfo, json_name: "sessionInfo"
 end
 
 defmodule Temporal.Api.History.V1.WorkflowTaskCompletedEventAttributes do
@@ -419,6 +425,10 @@ defmodule Temporal.Api.History.V1.ActivityTaskScheduledEventAttributes do
   field :retry_policy, 12, type: Temporal.Api.Common.V1.RetryPolicy, json_name: "retryPolicy"
   field :use_workflow_build_id, 13, type: :bool, json_name: "useWorkflowBuildId", deprecated: true
   field :priority, 14, type: Temporal.Api.Common.V1.Priority
+
+  field :session_options, 15,
+    type: Temporal.Api.Session.V1.ActivitySessionOptions,
+    json_name: "sessionOptions"
 end
 
 defmodule Temporal.Api.History.V1.ActivityTaskStartedEventAttributes do
