@@ -87,6 +87,20 @@ defmodule Temporal.Api.Worker.V1.EnvironmentInfo.WindowsPlatform.Crt do
   field :CRT_CYGWIN, 4
 end
 
+defmodule Temporal.Api.Worker.V1.WorkflowHeartbeatNotificationResult.Outcome do
+  @moduledoc false
+
+  use Protobuf,
+    enum: true,
+    full_name: "temporal.api.worker.v1.WorkflowHeartbeatNotificationResult.Outcome",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :OUTCOME_UNSPECIFIED, 0
+  field :OUTCOME_ACCEPTED, 1
+  field :OUTCOME_TASK_TOKEN_MISMATCH, 2
+end
+
 defmodule Temporal.Api.Worker.V1.WorkerPollerInfo do
   @moduledoc false
 
@@ -202,6 +216,10 @@ defmodule Temporal.Api.Worker.V1.WorkerHeartbeat do
   field :plugins, 23, repeated: true, type: Temporal.Api.Worker.V1.PluginInfo
   field :drivers, 24, repeated: true, type: Temporal.Api.Worker.V1.StorageDriverInfo
   field :environment, 25, type: Temporal.Api.Worker.V1.EnvironmentInfo
+
+  field :session_options, 26,
+    type: Temporal.Api.Session.V1.WorkerSessionOptions,
+    json_name: "sessionOptions"
 end
 
 defmodule Temporal.Api.Worker.V1.WorkerInfo do
@@ -379,6 +397,23 @@ defmodule Temporal.Api.Worker.V1.WorkerCommand do
     type: Temporal.Api.Worker.V1.CancelActivityCommand,
     json_name: "cancelActivity",
     oneof: 0
+
+  field :workflow_heartbeat_notification, 2,
+    type: Temporal.Api.Worker.V1.WorkflowHeartbeatNotificationCommand,
+    json_name: "workflowHeartbeatNotification",
+    oneof: 0
+end
+
+defmodule Temporal.Api.Worker.V1.WorkflowHeartbeatNotificationCommand do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.worker.v1.WorkflowHeartbeatNotificationCommand",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :task_token, 1, type: :bytes, json_name: "taskToken"
+  field :execution, 2, type: Temporal.Api.Common.V1.WorkflowExecution
 end
 
 defmodule Temporal.Api.Worker.V1.CancelActivityCommand do
@@ -406,6 +441,26 @@ defmodule Temporal.Api.Worker.V1.WorkerCommandResult do
     type: Temporal.Api.Worker.V1.CancelActivityResult,
     json_name: "cancelActivity",
     oneof: 0
+
+  field :workflow_heartbeat_notification, 2,
+    type: Temporal.Api.Worker.V1.WorkflowHeartbeatNotificationResult,
+    json_name: "workflowHeartbeatNotification",
+    oneof: 0
+end
+
+defmodule Temporal.Api.Worker.V1.WorkflowHeartbeatNotificationResult do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.worker.v1.WorkflowHeartbeatNotificationResult",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :outcome, 1,
+    type: Temporal.Api.Worker.V1.WorkflowHeartbeatNotificationResult.Outcome,
+    enum: true
+
+  field :current_task_token, 2, type: :bytes, json_name: "currentTaskToken"
 end
 
 defmodule Temporal.Api.Worker.V1.CancelActivityResult do

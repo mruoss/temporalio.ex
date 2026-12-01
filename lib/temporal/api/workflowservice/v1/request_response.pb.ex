@@ -211,6 +211,19 @@ defmodule Temporal.Api.Workflowservice.V1.DeprecateNamespaceResponse do
     syntax: :proto3
 end
 
+defmodule Temporal.Api.Workflowservice.V1.StartWorkflowExecutionRequest.Capabilities do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.workflowservice.v1.StartWorkflowExecutionRequest.Capabilities",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :supports_workflow_heartbeat_notification, 1,
+    type: :bool,
+    json_name: "supportsWorkflowHeartbeatNotification"
+end
+
 defmodule Temporal.Api.Workflowservice.V1.StartWorkflowExecutionRequest do
   @moduledoc false
 
@@ -302,6 +315,14 @@ defmodule Temporal.Api.Workflowservice.V1.StartWorkflowExecutionRequest do
   field :time_skipping_state_propagation, 31,
     type: Temporal.Api.Common.V1.TimeSkippingStatePropagation,
     json_name: "timeSkippingStatePropagation"
+
+  field :eager_worker_control_task_queue, 32,
+    type: :string,
+    json_name: "eagerWorkerControlTaskQueue"
+
+  field :eager_worker_capabilities, 33,
+    type: Temporal.Api.Workflowservice.V1.StartWorkflowExecutionRequest.Capabilities,
+    json_name: "eagerWorkerCapabilities"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.StartWorkflowExecutionResponse do
@@ -395,6 +416,19 @@ defmodule Temporal.Api.Workflowservice.V1.GetWorkflowExecutionHistoryReverseResp
   field :next_page_token, 3, type: :bytes, json_name: "nextPageToken"
 end
 
+defmodule Temporal.Api.Workflowservice.V1.PollWorkflowTaskQueueRequest.Capabilities do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.workflowservice.v1.PollWorkflowTaskQueueRequest.Capabilities",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :supports_workflow_heartbeat_notification, 1,
+    type: :bool,
+    json_name: "supportsWorkflowHeartbeatNotification"
+end
+
 defmodule Temporal.Api.Workflowservice.V1.PollWorkflowTaskQueueRequest do
   @moduledoc false
 
@@ -409,6 +443,10 @@ defmodule Temporal.Api.Workflowservice.V1.PollWorkflowTaskQueueRequest do
   field :identity, 3, type: :string
   field :worker_instance_key, 8, type: :string, json_name: "workerInstanceKey"
   field :worker_control_task_queue, 9, type: :string, json_name: "workerControlTaskQueue"
+
+  field :capabilities, 12,
+    type: Temporal.Api.Workflowservice.V1.PollWorkflowTaskQueueRequest.Capabilities
+
   field :binary_checksum, 4, type: :string, json_name: "binaryChecksum", deprecated: true
 
   field :worker_version_capabilities, 5,
@@ -423,6 +461,10 @@ defmodule Temporal.Api.Workflowservice.V1.PollWorkflowTaskQueueRequest do
   field :poller_pool_info, 11,
     type: Temporal.Api.Taskqueue.V1.PollerPoolInfo,
     json_name: "pollerPoolInfo"
+
+  field :session_options, 13,
+    type: Temporal.Api.Session.V1.WorkerSessionOptions,
+    json_name: "sessionOptions"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.PollWorkflowTaskQueueResponse.QueriesEntry do
@@ -672,6 +714,10 @@ defmodule Temporal.Api.Workflowservice.V1.PollActivityTaskQueueRequest do
   field :poller_pool_info, 11,
     type: Temporal.Api.Taskqueue.V1.PollerPoolInfo,
     json_name: "pollerPoolInfo"
+
+  field :session_options, 13,
+    type: Temporal.Api.Session.V1.WorkerSessionOptions,
+    json_name: "sessionOptions"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.PollActivityTaskQueueResponse do
@@ -2612,6 +2658,21 @@ defmodule Temporal.Api.Workflowservice.V1.StartBatchOperationRequest do
     type: Temporal.Api.Batch.V1.BatchOperationDeleteActivities,
     json_name: "deleteActivitiesOperation",
     oneof: 0
+
+  field :cancel_nexus_operations_operation, 23,
+    type: Temporal.Api.Batch.V1.BatchOperationCancelNexusOperations,
+    json_name: "cancelNexusOperationsOperation",
+    oneof: 0
+
+  field :terminate_nexus_operations_operation, 24,
+    type: Temporal.Api.Batch.V1.BatchOperationTerminateNexusOperations,
+    json_name: "terminateNexusOperationsOperation",
+    oneof: 0
+
+  field :delete_nexus_operations_operation, 25,
+    type: Temporal.Api.Batch.V1.BatchOperationDeleteNexusOperations,
+    json_name: "deleteNexusOperationsOperation",
+    oneof: 0
 end
 
 defmodule Temporal.Api.Workflowservice.V1.StartBatchOperationResponse do
@@ -3209,7 +3270,10 @@ defmodule Temporal.Api.Workflowservice.V1.UpdateWorkflowExecutionOptionsResponse
     type: Temporal.Api.Workflow.V1.WorkflowExecutionOptions,
     json_name: "workflowExecutionOptions"
 
-  field :update_time, 2, type: Google.Protobuf.Timestamp, json_name: "updateTime"
+  field :update_time, 2,
+    type: Google.Protobuf.Timestamp,
+    json_name: "updateTime",
+    deprecated: true
 end
 
 defmodule Temporal.Api.Workflowservice.V1.DescribeDeploymentRequest do
