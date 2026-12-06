@@ -595,6 +595,10 @@ defmodule Temporal.Api.Common.V1.FastForwardConfig do
 
   field :id, 1, type: :string
   field :duration, 2, type: Google.Protobuf.Duration
+
+  field :enable_fast_forward_propagation, 3,
+    type: :bool,
+    json_name: "enableFastForwardPropagation"
 end
 
 defmodule Temporal.Api.Common.V1.TimeSkippingStatePropagation do

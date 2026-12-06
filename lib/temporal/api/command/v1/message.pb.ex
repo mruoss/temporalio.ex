@@ -29,6 +29,10 @@ defmodule Temporal.Api.Command.V1.ScheduleActivityTaskCommandAttributes do
   field :request_eager_execution, 12, type: :bool, json_name: "requestEagerExecution"
   field :use_workflow_build_id, 13, type: :bool, json_name: "useWorkflowBuildId"
   field :priority, 14, type: Temporal.Api.Common.V1.Priority
+
+  field :session_options, 15,
+    type: Temporal.Api.Session.V1.ActivitySessionOptions,
+    json_name: "sessionOptions"
 end
 
 defmodule Temporal.Api.Command.V1.RequestCancelActivityTaskCommandAttributes do
