@@ -1,3 +1,17 @@
+defmodule Temporal.Api.Worker.V1.TaskBinding.Operation do
+  @moduledoc false
+
+  use Protobuf,
+    enum: true,
+    full_name: "temporal.api.worker.v1.TaskBinding.Operation",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :OPERATION_UNSPECIFIED, 0
+  field :OPERATION_ADD, 1
+  field :OPERATION_REMOVE, 2
+end
+
 defmodule Temporal.Api.Worker.V1.EnvironmentInfo.Architecture do
   @moduledoc false
 
@@ -220,6 +234,58 @@ defmodule Temporal.Api.Worker.V1.WorkerHeartbeat do
   field :session_options, 26,
     type: Temporal.Api.Session.V1.WorkerSessionOptions,
     json_name: "sessionOptions"
+
+  field :activity_info, 27,
+    type: Temporal.Api.Worker.V1.WorkerActivityInfo,
+    json_name: "activityInfo"
+end
+
+defmodule Temporal.Api.Worker.V1.WorkerActivityInfo do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.worker.v1.WorkerActivityInfo",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  oneof :report, 0
+
+  field :delta, 1, type: Temporal.Api.Worker.V1.TaskBindingDelta, oneof: 0
+end
+
+defmodule Temporal.Api.Worker.V1.TaskBindingDelta do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.worker.v1.TaskBindingDelta",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :bindings, 1, repeated: true, type: Temporal.Api.Worker.V1.TaskBinding
+end
+
+defmodule Temporal.Api.Worker.V1.TaskBinding do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.worker.v1.TaskBinding",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :operation, 1, type: Temporal.Api.Worker.V1.TaskBinding.Operation, enum: true
+  field :task_token, 2, type: :bytes, json_name: "taskToken"
+end
+
+defmodule Temporal.Api.Worker.V1.HeartbeatVersion do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "temporal.api.worker.v1.HeartbeatVersion",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :current_version, 1, type: :int64, json_name: "currentVersion"
+  field :last_ack_token, 2, type: :bytes, json_name: "lastAckToken"
 end
 
 defmodule Temporal.Api.Worker.V1.WorkerInfo do

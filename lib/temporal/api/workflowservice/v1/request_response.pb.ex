@@ -623,6 +623,10 @@ defmodule Temporal.Api.Workflowservice.V1.RespondWorkflowTaskCompletedRequest do
   field :worker_control_task_queue, 20, type: :string, json_name: "workerControlTaskQueue"
   field :page_number, 21, type: :int32, json_name: "pageNumber"
   field :intermediate_page, 22, type: :bool, json_name: "intermediatePage"
+
+  field :notification_triggered_heartbeat, 23,
+    type: :bool,
+    json_name: "notificationTriggeredHeartbeat"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.RespondWorkflowTaskCompletedResponse do
@@ -785,6 +789,8 @@ defmodule Temporal.Api.Workflowservice.V1.PollActivityTaskQueueResponse do
   field :propagated_nexus_serialization_context, 23,
     type: Temporal.Api.Nexus.V1.PropagatedSerializationContext,
     json_name: "propagatedNexusSerializationContext"
+
+  field :scheduled_event_id, 24, type: :int64, json_name: "scheduledEventId"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.RecordActivityTaskHeartbeatRequest do
@@ -1828,6 +1834,8 @@ defmodule Temporal.Api.Workflowservice.V1.DescribeTaskQueueResponse do
   field :effective_rate_limit, 7,
     type: Temporal.Api.Workflowservice.V1.DescribeTaskQueueResponse.EffectiveRateLimit,
     json_name: "effectiveRateLimit"
+
+  field :fairness_enabled, 9, type: :bool, json_name: "fairnessEnabled"
 
   field :task_queue_status, 2,
     type: Temporal.Api.Taskqueue.V1.TaskQueueStatus,
@@ -4085,6 +4093,8 @@ defmodule Temporal.Api.Workflowservice.V1.RecordWorkerHeartbeatRequest do
     json_name: "workerHeartbeat"
 
   field :resource_id, 4, type: :string, json_name: "resourceId"
+  field :version, 5, type: Temporal.Api.Worker.V1.HeartbeatVersion
+  field :heartbeat_timeout, 6, type: Google.Protobuf.Duration, json_name: "heartbeatTimeout"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.RecordWorkerHeartbeatResponse do
@@ -4094,6 +4104,9 @@ defmodule Temporal.Api.Workflowservice.V1.RecordWorkerHeartbeatResponse do
     full_name: "temporal.api.workflowservice.v1.RecordWorkerHeartbeatResponse",
     protoc_gen_elixir_version: "0.16.1",
     syntax: :proto3
+
+  field :status, 1, type: Temporal.Api.Enums.V1.WorkerHeartbeatStatus, enum: true
+  field :ack_token, 2, type: :bytes, json_name: "ackToken"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.ListWorkersRequest do
