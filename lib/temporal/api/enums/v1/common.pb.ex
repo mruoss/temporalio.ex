@@ -140,6 +140,19 @@ defmodule Temporal.Api.Enums.V1.WorkerStatus do
   field :WORKER_STATUS_SHUTDOWN, 3
 end
 
+defmodule Temporal.Api.Enums.V1.WorkerHeartbeatStatus do
+  @moduledoc false
+
+  use Protobuf,
+    enum: true,
+    full_name: "temporal.api.enums.v1.WorkerHeartbeatStatus",
+    protoc_gen_elixir_version: "0.16.1",
+    syntax: :proto3
+
+  field :WORKER_HEARTBEAT_STATUS_UNSPECIFIED, 0
+  field :WORKER_HEARTBEAT_STATUS_ACCEPTED, 1
+end
+
 defmodule Temporal.Api.Enums.V1.ExecutionType do
   @moduledoc false
 

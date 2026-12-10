@@ -60,6 +60,14 @@ defmodule Temporal.Api.Namespace.V1.NamespaceInfo.Capabilities do
   field :standalone_nexus_operation_batch_operations, 18,
     type: :bool,
     json_name: "standaloneNexusOperationBatchOperations"
+
+  field :standalone_nexus_operation_nexus_handler_callbacks, 19,
+    type: :bool,
+    json_name: "standaloneNexusOperationNexusHandlerCallbacks"
+
+  field :automatic_activity_rescheduling, 20,
+    type: :bool,
+    json_name: "automaticActivityRescheduling"
 end
 
 defmodule Temporal.Api.Namespace.V1.NamespaceInfo.Limits do
