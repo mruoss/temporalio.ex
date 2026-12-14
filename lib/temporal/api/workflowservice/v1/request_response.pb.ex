@@ -1848,6 +1848,8 @@ defmodule Temporal.Api.Workflowservice.V1.DescribeTaskQueueResponse do
     json_name: "versionsInfo",
     map: true,
     deprecated: true
+
+  field :loaded_single_session_queues, 10, type: :int64, json_name: "loadedSingleSessionQueues"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.GetClusterInfoRequest do
@@ -3379,6 +3381,8 @@ defmodule Temporal.Api.Workflowservice.V1.DescribeWorkerDeploymentVersionRespons
     type:
       Temporal.Api.Workflowservice.V1.DescribeWorkerDeploymentVersionResponse.VersionTaskQueue,
     json_name: "versionTaskQueues"
+
+  field :loaded_single_session_queues, 10, type: :int64, json_name: "loadedSingleSessionQueues"
 end
 
 defmodule Temporal.Api.Workflowservice.V1.DescribeWorkerDeploymentRequest do
